@@ -20,4 +20,4 @@ CodePilot, doğal dilde verilen isteklerden kod üretmeye yardımcı olur. Kod d
 
 ## Bağlantı
 
-- [Gökradar Ar-Ge — CodePilot](https://codeepilot.lovable.app/): Resmî uygul.
+- [Gökradar Ar-Ge — CodePilot](https://codeepilot.lovable.app/): Resmî uygulama.
