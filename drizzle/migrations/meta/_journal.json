@@ -2,7 +2,19 @@
   "version": "7",
   "dialect": "postgresql",
   "entries": [
-    {"idx": 0, "version": "7", "when": 1770000000000, "tag": "0000_restrict_snippet_access_to_shared_links", "breakpoints": true},
-    {"idx": 1, "version": "7", "when": 1770000000001, "tag": "0001_codepilot_studio_accounts", "breakpoints": true}
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795976214419,
+      "tag": "0000_restrict_snippet_access_to_shared_links",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796586700635,
+      "tag": "0001_codepilot_studio_accounts",
+      "breakpoints": true
+    }
   ]
 }
