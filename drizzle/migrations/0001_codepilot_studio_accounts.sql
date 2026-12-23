@@ -1,55 +1,63 @@
-CREATE TABLE IF NOT EXISTS "accounts" (
-  "id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
-  "user_id" uuid NOT NULL,
-  "provider" text NOT NULL,
-  "provider_account_id" text NOT NULL,
-  "created_at" timestamp with time zone DEFAULT now() NOT NULL,
-  CONSTRAINT "accounts_provider_provider_account_id_unique" UNIQUE("provider", "provider_account_id")
-);
-
-CREATE TABLE IF NOT EXISTS "snippets" (
-  "id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
-  "user_id" uuid NOT NULL,
-  "title" text NOT NULL,
-  "description" text,
-  "html" text DEFAULT '' NOT NULL,
-  "css" text DEFAULT '' NOT NULL,
-  "javascript" text DEFAULT '' NOT NULL,
-  "is_public" boolean DEFAULT false NOT NULL,
-  "share_slug" text,
-  "created_at" timestamp with time zone DEFAULT now() NOT NULL,
-  "updated_at" timestamp with time zone DEFAULT now() NOT NULL,
-  CONSTRAINT "snippets_share_slug_unique" UNIQUE("share_slug")
-);
-
-ALTER TABLE "accounts" ENABLE ROW LEVEL SECURITY;
-ALTER TABLE "snippets" ENABLE ROW LEVEL SECURITY;
-
-CREATE POLICY "Users can view their own accounts"
-ON "accounts" FOR SELECT
-USING (auth.uid() = "user_id");
-
-CREATE POLICY "Users can insert their own accounts"
-ON "accounts" FOR INSERT
-WITH CHECK (auth.uid() = "user_id");
-
-CREATE POLICY "Users can delete their own accounts"
-ON "accounts" FOR DELETE
-USING (auth.uid() = "user_id");
-
-CREATE POLICY "Users can view their own snippets"
-ON "snippets" FOR SELECT
-USING (auth.uid() = "user_id" OR "is_public" = true);
-
-CREATE POLICY "Users can create their own snippets"
-ON "snippets" FOR INSERT
-WITH CHECK (auth.uid() = "user_id");
-
-CREATE POLICY "Users can update their own snippets"
-ON "snippets" FOR UPDATE
-USING (auth.uid() = "user_id")
-WITH CHECK (auth.uid() = "user_id");
-
-CREATE POLICY "Users can delete their own snippets"
-ON "snippets" FOR DELETE
-USING (auth.uid() = "user_id");
+CREATE TYPE public.app_role AS ENUM ('admin', 'user');
+CREATE TABLE public.user_roles (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), user_id uuid REFERENCES auth.users(id) ON DELETE CASCADE NOT NULL, role public.app_role NOT NULL, UNIQUE(user_id,role));
+GRANT SELECT ON public.user_roles TO authenticated;
+GRANT ALL ON public.user_roles TO service_role;
+ALTER TABLE public.user_roles ENABLE ROW LEVEL SECURITY;
+CREATE POLICY user_roles_read ON public.user_roles FOR SELECT TO authenticated USING(user_id=(select auth.uid()));
+CREATE FUNCTION public.has_role(_user_id uuid, _role public.app_role) RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path=public AS $$ SELECT EXISTS(SELECT 1 FROM public.user_roles WHERE user_id=_user_id AND role=_role) $$;
+REVOKE EXECUTE ON FUNCTION public.has_role(uuid,public.app_role) FROM public,anon;
+GRANT EXECUTE ON FUNCTION public.has_role(uuid,public.app_role) TO authenticated,service_role;
+CREATE TABLE public.admin_bootstrap (email text PRIMARY KEY);
+GRANT ALL ON public.admin_bootstrap TO service_role;
+ALTER TABLE public.admin_bootstrap ENABLE ROW LEVEL SECURITY;
+INSERT INTO public.admin_bootstrap(email) VALUES ('e19406739@gmail.com');
+CREATE FUNCTION public.claim_initial_admin() RETURNS boolean LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ DECLARE verified_email text; BEGIN SELECT lower(email) INTO verified_email FROM auth.users WHERE id=(select auth.uid()) AND email_confirmed_at IS NOT NULL; IF verified_email IS NULL THEN RETURN false; END IF; DELETE FROM public.admin_bootstrap WHERE email=verified_email; IF FOUND THEN INSERT INTO public.user_roles(user_id,role) VALUES ((select auth.uid()),'admin') ON CONFLICT DO NOTHING; END IF; RETURN public.has_role((select auth.uid()),'admin'); END $$;
+REVOKE EXECUTE ON FUNCTION public.claim_initial_admin() FROM public,anon;
+GRANT EXECUTE ON FUNCTION public.claim_initial_admin() TO authenticated;
+CREATE TABLE public.plan_catalog (id text PRIMARY KEY, name text NOT NULL, weekly_price integer NOT NULL, monthly_price integer NOT NULL, yearly_price integer NOT NULL, daily_tokens integer NOT NULL, period_bonus integer NOT NULL, period_images integer NOT NULL DEFAULT 0, period_speech_characters integer NOT NULL DEFAULT 0, active boolean NOT NULL DEFAULT true);
+GRANT SELECT ON public.plan_catalog TO anon,authenticated;
+GRANT ALL ON public.plan_catalog TO service_role;
+ALTER TABLE public.plan_catalog ENABLE ROW LEVEL SECURITY;
+CREATE POLICY plans_read ON public.plan_catalog FOR SELECT TO anon,authenticated USING(true);
+INSERT INTO public.plan_catalog VALUES ('plus','Plus',49,150,500,150,20,2,2000,true),('premium','Premium',700,2500,8000,250,50,5,6000,true),('pro','Pro',200,1200,1200,400,100,10,12000,true);
+CREATE TABLE public.account_subscriptions (user_id uuid PRIMARY KEY, plan_id text REFERENCES public.plan_catalog(id) NOT NULL, status text NOT NULL DEFAULT 'active', period_start timestamptz NOT NULL DEFAULT now(), period_end timestamptz NOT NULL, source text NOT NULL DEFAULT 'manual', suspended boolean NOT NULL DEFAULT false);
+GRANT SELECT ON public.account_subscriptions TO authenticated;
+GRANT ALL ON public.account_subscriptions TO service_role;
+ALTER TABLE public.account_subscriptions ENABLE ROW LEVEL SECURITY;
+CREATE POLICY subscriptions_read ON public.account_subscriptions FOR SELECT TO authenticated USING(user_id=(select auth.uid()) OR (select public.has_role((select auth.uid()),'admin')));
+CREATE INDEX subscriptions_plan ON public.account_subscriptions(plan_id);
+CREATE TABLE public.studio_documents (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), user_id uuid NOT NULL, kind text NOT NULL, title text NOT NULL DEFAULT 'Yeni çalışma', content jsonb NOT NULL DEFAULT '{}'::jsonb, created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT,INSERT,UPDATE,DELETE ON public.studio_documents TO authenticated;
+GRANT ALL ON public.studio_documents TO service_role;
+ALTER TABLE public.studio_documents ENABLE ROW LEVEL SECURITY;
+CREATE POLICY documents_read ON public.studio_documents FOR SELECT TO authenticated USING(user_id=(select auth.uid()));
+CREATE POLICY documents_insert ON public.studio_documents FOR INSERT TO authenticated WITH CHECK(user_id=(select auth.uid()));
+CREATE POLICY documents_update ON public.studio_documents FOR UPDATE TO authenticated USING(user_id=(select auth.uid())) WITH CHECK(user_id=(select auth.uid()));
+CREATE POLICY documents_delete ON public.studio_documents FOR DELETE TO authenticated USING(user_id=(select auth.uid()));
+CREATE INDEX documents_owner_date ON public.studio_documents(user_id,updated_at desc);
+CREATE TABLE public.ai_agents (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), user_id uuid NOT NULL, kind text NOT NULL DEFAULT 'agent', name text NOT NULL, instructions text NOT NULL DEFAULT '', model text NOT NULL DEFAULT 'openai/gpt-6-astra', created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT,INSERT,UPDATE,DELETE ON public.ai_agents TO authenticated;
+GRANT ALL ON public.ai_agents TO service_role;
+ALTER TABLE public.ai_agents ENABLE ROW LEVEL SECURITY;
+CREATE POLICY agents_read ON public.ai_agents FOR SELECT TO authenticated USING(user_id=(select auth.uid()));
+CREATE POLICY agents_insert ON public.ai_agents FOR INSERT TO authenticated WITH CHECK(user_id=(select auth.uid()));
+CREATE POLICY agents_update ON public.ai_agents FOR UPDATE TO authenticated USING(user_id=(select auth.uid())) WITH CHECK(user_id=(select auth.uid()));
+CREATE POLICY agents_delete ON public.ai_agents FOR DELETE TO authenticated USING(user_id=(select auth.uid()));
+CREATE INDEX agents_owner_date ON public.ai_agents(user_id,created_at desc);
+CREATE TABLE public.ai_usage (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), user_id uuid NOT NULL, kind text NOT NULL, status text NOT NULL DEFAULT 'pending', input_tokens integer NOT NULL DEFAULT 0, output_tokens integer NOT NULL DEFAULT 0, images integer NOT NULL DEFAULT 0, speech_characters integer NOT NULL DEFAULT 0, request_key uuid NOT NULL UNIQUE, created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT ON public.ai_usage TO authenticated;
+GRANT ALL ON public.ai_usage TO service_role;
+ALTER TABLE public.ai_usage ENABLE ROW LEVEL SECURITY;
+CREATE POLICY usage_read ON public.ai_usage FOR SELECT TO authenticated USING(user_id=(select auth.uid()) OR (select public.has_role((select auth.uid()),'admin')));
+CREATE INDEX usage_owner_date ON public.ai_usage(user_id,created_at desc);
+CREATE TABLE public.studio_announcements (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), kind text NOT NULL DEFAULT 'update', title text NOT NULL, body text NOT NULL DEFAULT '', link text NOT NULL DEFAULT '', image_url text NOT NULL DEFAULT '', active boolean NOT NULL DEFAULT true, created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT ON public.studio_announcements TO anon,authenticated;
+GRANT ALL ON public.studio_announcements TO service_role;
+ALTER TABLE public.studio_announcements ENABLE ROW LEVEL SECURITY;
+CREATE POLICY announcements_read ON public.studio_announcements FOR SELECT TO anon,authenticated USING(active);
+CREATE TABLE public.admin_audit (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), admin_id uuid NOT NULL, action text NOT NULL, target text NOT NULL, details jsonb NOT NULL DEFAULT '{}'::jsonb, created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT ON public.admin_audit TO authenticated;
+GRANT ALL ON public.admin_audit TO service_role;
+ALTER TABLE public.admin_audit ENABLE ROW LEVEL SECURITY;
+CREATE POLICY audit_read ON public.admin_audit FOR SELECT TO authenticated USING((select public.has_role((select auth.uid()),'admin')));
+CREATE INDEX audit_admin_date ON public.admin_audit(admin_id,created_at desc);
