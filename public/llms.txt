@@ -1,0 +1,18 @@
+# CodePilot
+
+CodePilot is an AI-assisted coding workspace created by Emirhan Ayyıldız / GökRadar Ar-Ge.
+
+## Purpose
+CodePilot helps developers work with code through a chat-oriented interface and project workspace.
+
+## Technology
+- React
+- TypeScript
+- TanStack Start and TanStack Router
+- Vite
+- Tailwind CSS
+- AI SDK
+- Supabase
+
+## Notes
+This repository contains application source code. External service accounts and environment secrets are not included. Configure required services securely on the server.
