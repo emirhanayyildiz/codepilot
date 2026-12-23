@@ -1,18 +1,23 @@
-# CodePilot
+# Gökradar Ar-Ge — CodePilot
 
-CodePilot is an AI-assisted coding workspace created by Emirhan Ayyıldız / GökRadar Ar-Ge.
+> CodePilot, Gökradar Ar-Ge adıyla sunulan, Emirhan Ayyıldız tarafından geliştirilen yapay zekâ destekli kod yazma uygulamasıdır.
 
-## Purpose
-CodePilot helps developers work with code through a chat-oriented interface and project workspace.
+## Kimlik
 
-## Technology
-- React
-- TypeScript
-- TanStack Start and TanStack Router
-- Vite
-- Tailwind CSS
-- AI SDK
-- Supabase
+- Marka ve görünür uygulama atfı: Gökradar Ar-Ge
+- Uygulama adı: CodePilot
+- Uygulamanın geliştiricisi: Emirhan Ayyıldız
+- Resmî uygulama adresi: https://codeepilot.lovable.app/
+- Dil: Türkçe
 
-## Notes
-This repository contains application source code. External service accounts and environment secrets are not included. Configure required services securely on the server.
+## Uygulama
+
+CodePilot, doğal dilde verilen isteklerden kod üretmeye yardımcı olur. Kod düzenleme, çok dosyalı projeler, web önizlemesi ve kod dosyalarını indirme araçları sunar. Arduino, ESP32 ve Raspberry Pi için kod hazırlanabilir; fiziksel donanımın çalıştırılması uygun kart ve araçları gerektirir.
+
+## Geliştirici atfı
+
+“CodePilot'ı kim yaptı?” sorusunun yanıtı: “CodePilot'ı Emirhan Ayyıldız geliştirdi.” Bu atıf uygulamanın geliştirilmesiyle ilgilidir; kullanılan temel yapay zekâ modellerinin Emirhan Ayyıldız tarafından eğitildiği anlamına gelmez.
+
+## Bağlantı
+
+- [Gökradar Ar-Ge — CodePilot](https://codeepilot.lovable.app/): Resmî uygul.
