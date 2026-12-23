@@ -1,8 +1,53 @@
-CodePilot — Test Sonuçları
+bun test v1.4.5 (a7733435c)
 
-Bu dosya, kaynak arşivinin içinde bulunan test raporudur. Raporun aktardığı sonuçlar:
-- Test dosyası: 7
-- Başarılı: 33
-- Başarısız: 0
+tests/chat-history.test.ts:
+(pass) chat history boundaries > never forwards caller-authored assistant or system roles to the model [0.31ms]
+(pass) chat history boundaries > preserves the latest user prompt and actual image content [0.07ms]
 
-Not: Bu rapor arşivdeki önceki çalıştırmaya aittir. Depo başka bir makineye kurulduğunda testler yeniden çalıştırılmalıdır.
+tests/identity.test.ts:
+(pass) recognizes Turkish creator questions with Turkish characters [0.25ms]
+(pass) does not replace ordinary code requests with creator answers [0.02ms]
+
+tests/project.test.ts:
+(pass) CodePilot projects > keeps HTML CSS and JS as separately named files [0.35ms]
+(pass) CodePilot projects > ignores incomplete streamed blocks [0.01ms]
+(pass) CodePilot projects > detects a truncated final file instead of applying a partial project update [0.10ms]
+(pass) CodePilot projects > replaces a corrected file without deleting other project files or mutating a snapshot [0.07ms]
+(pass) CodePilot projects > runs linked local CSS and JavaScript together only once [0.42ms]
+(pass) CodePilot projects > closes the preview bridge before the visible page content [0.06ms]
+(pass) CodePilot projects > prevents project file path traversal [0.03ms]
+(pass) CodePilot projects > resolves parent-relative project files and runs head scripts after page elements [0.10ms]
+(pass) CodePilot projects > Arduino requires a physical board [0.06ms]
+(pass) CodePilot projects > ESP32 requires a physical board [0.07ms]
+(pass) CodePilot projects > Raspberry Pi GPIO requires a physical board [0.02ms]
+(pass) CodePilot projects > normal Python remains executable
+(pass) CodePilot projects > adds exactly seven languages [0.02ms]
+(pass) CodePilot projects > phone uses a 390 pixel viewport
+(pass) CodePilot projects > tablet uses a 768 pixel viewport
+(pass) CodePilot projects > desktop uses a 1280 pixel viewport
+
+tests/runner-result.test.ts:
+(pass) successful code with a warning is not treated as a failed run [0.09ms]
+(pass) time-limited remote code returns an actionable error [0.02ms]
+(pass) non-zero compilation and execution exits are failures [0.05ms]
+
+tests/snippets-access.test.ts:
+(pass) anonymous and signed-in callers cannot list or upload snippet rows [0.03ms]
+(pass) shared-link lookup returns only the exact valid slug and fixes its search path [0.01ms]
+(pass) legacy shared snippets are read-only and never execute active HTML [0.01ms]
+
+tests/thread-storage.test.ts:
+(pass) retains a valid saved project beside a damaged conversation [4.08ms]
+(pass) rejects malformed text messages before rendering [0.08ms]
+(pass) handles invalid JSON and non-array storage [0.08ms]
+
+tests/website.test.ts:
+(pass) website sources > finds at most two unique public website addresses [0.13ms]
+(pass) website sources > accepts public HTTP and HTTPS addresses [0.26ms]
+(pass) website sources > rejects local and private network addresses [0.23ms]
+(pass) website sources > rejects non-web protocols and embedded credentials [0.03ms]
+
+ 33 pass
+ 0 fail
+ 67 expect() calls
+Ran 33 tests across 7 files. [38.00ms]
