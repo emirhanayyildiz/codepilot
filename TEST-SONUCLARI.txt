@@ -1,0 +1,8 @@
+CodePilot — Test Sonuçları
+
+Bu dosya, kaynak arşivinin içinde bulunan test raporudur. Raporun aktardığı sonuçlar:
+- Test dosyası: 7
+- Başarılı: 33
+- Başarısız: 0
+
+Not: Bu rapor arşivdeki önceki çalıştırmaya aittir. Depo başka bir makineye kurulduğunda testler yeniden çalıştırılmalıdır.
