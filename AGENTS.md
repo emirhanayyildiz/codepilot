@@ -1,22 +1,13 @@
-# Project Guidelines
-
-## General
-- Keep the existing TanStack Start architecture.
-- Prefer small, focused changes.
-- Preserve TypeScript strictness.
-- Do not commit secrets, local environment files, or generated build output.
-
-## Application
-- Use server-only modules for secrets and privileged service access.
-- Validate data received from clients before using it.
-- Keep Supabase authentication and authorization checks on the server.
-- Do not expose service-role credentials in browser bundles.
-
-## UI
-- Reuse existing components in `src/components/ui`.
-- Keep the interface responsive and accessible.
-- Use the existing Tailwind CSS setup.
-
-## Verification
-- Run the available lint, build, and test commands after changes.
-- Do not claim a check passed unless it was actually run.
+# Project architecture
+- Centralize application attribution and creator-question detection in the identity module so visible branding and chat identity stay consistent without unnecessary model calls.
+- Shared snippets are read only through an exact-slug database function with a fixed search path; direct table reads and inserts stay denied to prevent listing and open uploads.
+- Keep project files, immutable version snapshots, and completed-message identifiers on each locally persisted thread; edits and restores must survive refresh without replaying old AI responses.
+- Build web previews from named project files in an opaque sandboxed iframe; accept selection/error messages only from that iframe with its per-instance token.
+- Use the Lovable AI Gateway SDK on the server and adapt its typed stream into the existing AI SDK UI-message protocol; image attachments must be actual image content, not filenames.
+- Coding uses the Gateway Responses surface with server-owned instructions and quoted untrusted history; only a terminal completion event finishes a response, preventing interrupted output from being treated as complete.
+- Keep hardware code downloadable but never run board-dependent code in a generic browser or remote runner; physical execution requires the target board and toolchain.
+- Serve ownership-verification files and public AI-readable identity summaries as static files in public so crawlers can fetch them without executing the app.
+- Validate locally stored conversations individually before rendering so damaged entries cannot break intact projects.
+- Pin compatible patched transitive dependencies through package overrides to keep security fixes reproducible.
+- Execute browser Python and SQL in disposable, time-bounded workers so user code cannot freeze the editor or access its DOM.
+- Toggle preview inspection through the token-checked iframe bridge rather than reloading generated pages, preserving their interactive state.
