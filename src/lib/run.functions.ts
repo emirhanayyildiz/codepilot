@@ -49,7 +49,7 @@ function form(params: Record<string, string>): string {
     .join("&");
 }
 
-async function pollDetails(id: string): Promise<any> {
+async function pollDetails(id: string): Promise<Record<string, unknown>> {
   const start = Date.now();
   while (Date.now() - start < 25_000) {
     const r = await fetch(
