@@ -47,7 +47,7 @@ export function mergeFiles(base: ProjectFile[], updates: ProjectFile[]) {
   return next;
 }
 export function projectContext(files: ProjectFile[]) {
-  return files.map(f => `\n```${f.language} ${f.name}\n${f.code}\n````).join('\n');
+  return files.map(f => '\n```' + f.language + ' ' + f.name + '\n' + f.code + '\n```').join('\n');
 }
 export function isHardware(file: ProjectFile) {
   return /\.(ino)$/i.test(file.name) || /^(arduino|micropython)$/i.test(file.language) || /#include\s*[<"](?:Arduino|WiFi|ESP)|\b(?:RPi\.GPIO|machine\s+import|import\s+machine|import\s+board)\b/.test(file.code);
