@@ -63,4 +63,4 @@ Arşivdeki `TEST-SONUCLARI.txt` raporu, 7 test dosyasında **33 başarılı, 0 b
 
 ## Lisans
 
-Bu depoda bir lisans dosyası bulunmamaktadır. Kodun kullanım ve dağıtım koşulları için depo sahibinden izin alın.
+Bu proje MIT Lisansı altında yayımlanmıştır. Ayrıntılar için [LICENSE](LICENSE) dosyasına bakın.
