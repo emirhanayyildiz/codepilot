@@ -32,7 +32,7 @@
 ## Kurulum
 
 ```bash
-git clone https://github.com/e19405739-oss/codepilot.git
+git clone https://github.com/emirhanayyildiz/codepilot.git
 cd codepilot
 bun install
 bun run dev
