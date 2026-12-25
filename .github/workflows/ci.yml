@@ -32,7 +32,8 @@ jobs:
         run: bun run test
 
       - name: Run ESLint
-        run: bun run lint -- --rule 'prettier/prettier: off' # Existing repository formatting debt is tracked separately
+        run: |
+          bun run lint -- --rule 'prettier/prettier: off'
 
       - name: Build production application
         run: bun run build
