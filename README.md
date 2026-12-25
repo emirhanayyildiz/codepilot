@@ -1,5 +1,7 @@
 # CodePilot
 
+[![CI](https://github.com/emirhanayyildiz/codepilot/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/emirhanayyildiz/codepilot/actions) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+
 **CodePilot**, HTML, CSS ve JavaScript başta olmak üzere farklı dillerde kod üretme, düzenleme ve projeleri önizleme amacıyla geliştirilmiş yapay zekâ destekli bir kodlama çalışma alanıdır.
 
 **Geliştirici:** Emirhan Ayyıldız · GökRadar Ar-Ge
