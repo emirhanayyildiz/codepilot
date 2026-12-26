@@ -4,6 +4,7 @@
 
 **CodePilot**, HTML, CSS ve JavaScript başta olmak üzere farklı dillerde kod üretme, düzenleme ve projeleri önizleme amacıyla geliştirilmiş yapay zekâ destekli bir kodlama çalışma alanıdır.
 
+**Canlı demo:** [CodePilot on Vercel](https://codepilot-ai-psi-seven.vercel.app/)  
 **Geliştirici:** Emirhan Ayyıldız · GökRadar Ar-Ge
 
 ## Özellikler
