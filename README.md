@@ -2,35 +2,37 @@
 
 [![CI](https://github.com/emirhanayyildiz/codepilot/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/emirhanayyildiz/codepilot/actions) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 
-**CodePilot**, HTML, CSS ve JavaScript başta olmak üzere farklı dillerde kod üretme, düzenleme ve projeleri önizleme amacıyla geliştirilmiş yapay zekâ destekli bir kodlama çalışma alanıdır.
+**CodePilot**, web projeleri oluşturma, kodu düzenleme ve önizleme akışlarını yapay zekâ destekli bir çalışma alanında birleştirmeyi amaçlayan bir geliştirici aracıdır.
 
-**Canlı demo:** [CodePilot on Vercel](https://codepilot-ai-psi-seven.vercel.app/)  
-**Geliştirici:** Emirhan Ayyıldız · GökRadar Ar-Ge
+- **Canlı demo:** https://codepilot-ai-psi-seven.vercel.app/
+- **Mimari:** [ARCHITECTURE.md](ARCHITECTURE.md)
+- **Kurulum:** [KURULUM.md](KURULUM.md)
+- **CI sonuçları:** [GitHub Actions](https://github.com/emirhanayyildiz/codepilot/actions)
 
-## Özellikler
+## Teknoloji
 
-- Sohbet tabanlı kodlama arayüzü.
-- HTML, CSS ve JavaScript dosyalarını ayrı ayrı yönetebilen proje çalışma alanı.
-- Kod blokları ve proje önizlemesi.
-- Dil seçimi ve konuşma geçmişi yönetimi.
-- Paylaşılabilir web sitesi/proje akışları için sunucu tarafı altyapı.
-
-## Teknoloji altyapısı
-
-- React 19 ve TypeScript
-- TanStack Start / TanStack Router
-- Vite
+- React 19, TypeScript
+- TanStack Start / Router, Vite
 - Tailwind CSS 4
-- AI SDK
-- Supabase entegrasyonu
-- Drizzle ORM yapılandırması
+- AI SDK entegrasyonları
+- Supabase istemci entegrasyonu ve Drizzle yapılandırması
+- Bun test runner
 
-## Gereksinimler
+## Sistem akışı
 
-- [Bun](https://bun.sh/) (önerilen paket yöneticisi)
-- Harici servisler için gerekli ortam değişkenleri ve servis bağlantıları
+```mermaid
+flowchart TD
+  A[User] --> B[React UI]
+  B --> C[TanStack routes]
+  C --> D[Server-side app]
+  D --> E[AI provider integration]
+  D --> F[Configured data services]
+  B --> G[Project editor and preview]
+```
 
 ## Kurulum
+
+Bun kurulu olmalıdır:
 
 ```bash
 git clone https://github.com/emirhanayyildiz/codepilot.git
@@ -41,27 +43,23 @@ bun run dev
 
 Harici servis bağlantılarını kendi sunucu ortamınızda yapılandırın. Gizli anahtarları kaynak koda veya istemci tarafında erişilebilen `VITE_*` değişkenlerine koymayın.
 
-## Komutlar
+## Kalite kontrolleri
 
-| Komut | Açıklama |
-| --- | --- |
-| `bun run dev` | Geliştirme sunucusunu başlatır. |
-| `bun run build` | Üretim derlemesi oluşturur. |
-| `bun run preview` | Üretim derlemesini önizler. |
-| `bun run lint` | ESLint kontrollerini çalıştırır. |
-| `bun run format` | Prettier ile biçimlendirme yapar. |
-| `bun test` | Bun test çalıştırıcısıyla testleri çalıştırır. |
+```bash
+bun run test
+bun run lint -- --rule 'prettier/prettier: off'
+bun run build
+```
 
-## Yapılandırma
+CI; testleri, ESLint'i ve üretim derlemesini çalıştırır. Testlerin başarılı olması tek başına üretim derlemesinin başarılı olduğu anlamına gelmez. Son incelemede `src/routes/chat.$threadId.tsx` içindeki `ChatWindow` import'u çözümlenemediği için build başarısızdı. Bu sorun giderilip CI yeşile dönmeden üretim build'i başarılı olarak sunulmamaktadır.
 
-Bu depo kaynak kodunu içerir; harici servis hesaplarını veya gizli ortam değişkenlerini içermez. Supabase ve yapay zekâ servislerinin çalışması için ilgili bağlantıların/anahtarların sunucu ortamında ayrıca tanımlanması gerekir. `.env` dosyalarını GitHub'a yüklemeyin.
+## Güvenlik
 
-Ek kurulum notları için [KURULUM.md](./KURULUM.md) dosyasına bakın.
-
-## Testler
-
-Arşivdeki `TEST-SONUCLARI.txt` raporu, 7 test dosyasında **33 başarılı, 0 başarısız** test sonucu bildirir. Bu, arşivde bulunan test raporudur; başka bir ortamda yeniden çalıştırma sonucu farklı olabilir.
+- Gizli anahtarlar yalnızca sunucu ortamında tutulmalıdır.
+- Kullanıcı girdileri ve model çıktıları güvenilmeyen veri olarak ele alınmalıdır.
+- Önizleme ve dış URL akışlarında doğrulama/izolasyon uygulanmalıdır.
+- Supabase erişim politikaları ve migration izinleri canlıya çıkmadan incelenmelidir.
 
 ## Lisans
 
-Bu proje MIT Lisansı altında yayımlanmıştır. Ayrıntılar için [LICENSE](LICENSE) dosyasına bakın.
+MIT — [LICENSE](LICENSE).
