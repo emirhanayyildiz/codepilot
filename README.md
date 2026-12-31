@@ -16,6 +16,10 @@ CodePilot is an AI-assisted coding workspace designed to help users create, edit
 - Language selection and conversation-history management.
 - Server-side integration foundation for shareable project workflows.
 
+## Screenshots
+
+The current chat interface is available in the [CodePilot live demo](https://codepilot-ai-psi-seven.vercel.app/). A mobile screenshot is planned for this section; no image file has been committed yet.
+
 ## Technology stack
 
 - React 19 and TypeScript
@@ -61,7 +65,7 @@ See [docs/architecture.md](docs/architecture.md) for the current architecture, s
 
 ## Testing
 
-The repository includes a test-results report documenting 33 passing tests across 7 test files. Treat this as a recorded report, not a guarantee that every current environment or production build passes. Check the [latest CI runs](https://github.com/emirhanayyildiz/codepilot/actions) for current status.
+The historical development record documents **33 passing tests across 7 test files**. This is a previously recorded result, not a fresh run against every current commit. See [docs/testing-history.md](docs/testing-history.md) for the qualification and reporting rules. Check the [latest CI runs](https://github.com/emirhanayyildiz/codepilot/actions) for current status.
 
 ## Developer
 
