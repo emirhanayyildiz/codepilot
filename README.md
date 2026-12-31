@@ -55,6 +55,10 @@ See [KURULUM.md](./KURULUM.md) for additional setup notes.
 | `bun run format` | Format files with Prettier. |
 | `bun test` | Run the Bun test suite. |
 
+## Architecture and operations
+
+See [docs/architecture.md](docs/architecture.md) for the current architecture, security boundaries, CI behavior, and operational validation plan. Load-test figures and coverage percentages are intentionally not claimed without measured reports.
+
 ## Testing
 
 The repository includes a test-results report documenting 33 passing tests across 7 test files. Treat this as a recorded report, not a guarantee that every current environment or production build passes. Check the [latest CI runs](https://github.com/emirhanayyildiz/codepilot/actions) for current status.
