@@ -1,36 +1,37 @@
-# CodePilot
+# CodePilot — AI-Assisted Coding Workspace
 
-[![CI](https://github.com/emirhanayyildiz/codepilot/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/emirhanayyildiz/codepilot/actions) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![CI](https://github.com/emirhanayyildiz/codepilot/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/emirhanayyildiz/codepilot/actions)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 
-**CodePilot**, HTML, CSS ve JavaScript başta olmak üzere farklı dillerde kod üretme, düzenleme ve projeleri önizleme amacıyla geliştirilmiş yapay zekâ destekli bir kodlama çalışma alanıdır.
+CodePilot is an AI-assisted coding workspace designed to help users create, edit, and preview web projects. The application combines a chat-oriented coding interface with a project workspace for managing web files.
 
-**Canlı demo:** [CodePilot on Vercel](https://codepilot-ai-psi-seven.vercel.app/)  
-**Geliştirici:** Emirhan Ayyıldız · GökRadar Ar-Ge
+**Live demo:** [codepilot-ai-psi-seven.vercel.app](https://codepilot-ai-psi-seven.vercel.app/)
 
-## Özellikler
+## Features
 
-- Sohbet tabanlı kodlama arayüzü.
-- HTML, CSS ve JavaScript dosyalarını ayrı ayrı yönetebilen proje çalışma alanı.
-- Kod blokları ve proje önizlemesi.
-- Dil seçimi ve konuşma geçmişi yönetimi.
-- Paylaşılabilir web sitesi/proje akışları için sunucu tarafı altyapı.
+- Chat-based coding interface.
+- Project workspace for managing HTML, CSS, and JavaScript files.
+- Code blocks and project preview workflow.
+- Language selection and conversation-history management.
+- Server-side integration foundation for shareable project workflows.
 
-## Teknoloji altyapısı
+## Technology stack
 
-- React 19 ve TypeScript
-- TanStack Start / TanStack Router
+- React 19 and TypeScript
+- TanStack Start and TanStack Router
 - Vite
 - Tailwind CSS 4
 - AI SDK
-- Supabase entegrasyonu
-- Drizzle ORM yapılandırması
+- Supabase integration
+- Drizzle ORM configuration
 
-## Gereksinimler
+## Requirements
 
-- [Bun](https://bun.sh/) (önerilen paket yöneticisi)
-- Harici servisler için gerekli ortam değişkenleri ve servis bağlantıları
+- [Bun](https://bun.sh/) (recommended package manager)
+- Environment variables and service configuration for external integrations
 
-## Kurulum
+## Getting started
 
 ```bash
 git clone https://github.com/emirhanayyildiz/codepilot.git
@@ -39,29 +40,29 @@ bun install
 bun run dev
 ```
 
-Harici servis bağlantılarını kendi sunucu ortamınızda yapılandırın. Gizli anahtarları kaynak koda veya istemci tarafında erişilebilen `VITE_*` değişkenlerine koymayın.
+Configure external services in your own server environment. Never commit secrets or expose private API keys through client-side environment variables.
 
-## Komutlar
+See [KURULUM.md](./KURULUM.md) for additional setup notes.
 
-| Komut | Açıklama |
-| --- | --- |
-| `bun run dev` | Geliştirme sunucusunu başlatır. |
-| `bun run build` | Üretim derlemesi oluşturur. |
-| `bun run preview` | Üretim derlemesini önizler. |
-| `bun run lint` | ESLint kontrollerini çalıştırır. |
-| `bun run format` | Prettier ile biçimlendirme yapar. |
-| `bun test` | Bun test çalıştırıcısıyla testleri çalıştırır. |
+## Available scripts
 
-## Yapılandırma
+| Command | Purpose |
+|---|---|
+| `bun run dev` | Start the development server. |
+| `bun run build` | Create a production build. |
+| `bun run preview` | Preview the production build. |
+| `bun run lint` | Run ESLint. |
+| `bun run format` | Format files with Prettier. |
+| `bun test` | Run the Bun test suite. |
 
-Bu depo kaynak kodunu içerir; harici servis hesaplarını veya gizli ortam değişkenlerini içermez. Supabase ve yapay zekâ servislerinin çalışması için ilgili bağlantıların/anahtarların sunucu ortamında ayrıca tanımlanması gerekir. `.env` dosyalarını GitHub'a yüklemeyin.
+## Testing
 
-Ek kurulum notları için [KURULUM.md](./KURULUM.md) dosyasına bakın.
+The repository includes a test-results report documenting 33 passing tests across 7 test files. Treat this as a recorded report, not a guarantee that every current environment or production build passes. Check the [latest CI runs](https://github.com/emirhanayyildiz/codepilot/actions) for current status.
 
-## Testler
+## Developer
 
-Arşivdeki `TEST-SONUCLARI.txt` raporu, 7 test dosyasında **33 başarılı, 0 başarısız** test sonucu bildirir. Bu, arşivde bulunan test raporudur; başka bir ortamda yeniden çalıştırma sonucu farklı olabilir.
+Created and maintained by [Emirhan Ayyıldız](https://github.com/emirhanayyildiz).
 
-## Lisans
+## License
 
-Bu proje MIT Lisansı altında yayımlanmıştır. Ayrıntılar için [LICENSE](LICENSE) dosyasına bakın.
+MIT. See [LICENSE](LICENSE).
