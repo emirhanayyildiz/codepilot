@@ -1,6 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Plus, Trash2, MessageSquareCode } from "lucide-react";
-import logo from "@/assets/codepilot-logo.png";
+import { Plus, Trash2, MessageSquareCode, Code2 } from "lucide-react";
 import type { Thread } from "@/hooks/use-threads";
 import { cn } from "@/lib/utils";
 import { APP_ATTRIBUTION } from "@/lib/identity";
@@ -18,13 +17,9 @@ export function ThreadSidebar({ threads, activeId, onNew, onDelete, mobile = fal
   return (
     <aside className={cn("thread-sidebar flex h-dvh shrink-0 flex-col border-r border-border/40 bg-sidebar", mobile && "flex! w-full!")}>
       <div className="flex items-center gap-3 px-5 py-5">
-        <img
-          src={logo}
-          alt="CodePilot"
-          width={36}
-          height={36}
-          className="rounded-md"
-        />
+        <div className="grid h-9 w-9 place-items-center rounded-md bg-primary/10 text-primary" aria-hidden="true">
+          <Code2 className="h-5 w-5" />
+        </div>
         <div>
           <div className="font-display text-lg leading-none tracking-tight text-foreground">
             CodePilot
