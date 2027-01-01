@@ -62,7 +62,7 @@ See [KURULUM.md](./KURULUM.md) for additional setup notes.
 
 ## Architecture and operations
 
-See [docs/architecture.md](docs/architecture.md) for the current architecture, security boundaries, CI behavior, and operational validation plan. Load-test figures and coverage percentages are intentionally not claimed without measured reports.
+See [docs/architecture.md](docs/architecture.md) for the current architecture, security boundaries, CI behavior, and operational validation plan. The latest recorded test coverage is documented in [docs/coverage-report.md](docs/coverage-report.md); load-test capacity is not claimed without a separate measured report.
 
 ## Testing
 
