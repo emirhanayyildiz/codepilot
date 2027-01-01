@@ -57,7 +57,8 @@ See [KURULUM.md](./KURULUM.md) for additional setup notes.
 | `bun run preview` | Preview the production build. |
 | `bun run lint` | Run ESLint. |
 | `bun run format` | Format files with Prettier. |
-| `bun test` | Run the Bun test suite. |
+| `bun run test` | Run the Bun test suite. |
+| `bun run test:coverage` | Run tests and print measured coverage in CI/local output. |
 
 ## Architecture and operations
 
