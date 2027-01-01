@@ -58,6 +58,7 @@ export function ChatWindow({ thread, onUpdate }: Props) {
   const [copied, setCopied] = useState(false);
   const [device, setDevice] = useState<"desktop" | "tablet" | "phone">("desktop");
   const endRef = useRef<HTMLDivElement>(null);
+  const previewFrameRef = useRef<HTMLIFrameElement>(null);
   const lastAppliedMessage = useRef<string | null>(null);
   const lastPersistedState = useRef<string>("");
   const previewToken = useMemo(() => {
@@ -81,6 +82,19 @@ export function ChatWindow({ thread, onUpdate }: Props) {
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: busy ? "auto" : "smooth", block: "end" });
   }, [messages, busy]);
+
+  useEffect(() => {
+    function handlePreviewMessage(event: MessageEvent) {
+      if (event.source !== previewFrameRef.current?.contentWindow) return;
+      const data = event.data as { channel?: string; token?: string; kind?: string; selector?: string; text?: string } | null;
+      if (!data || data.channel !== "codepilot-preview" || data.token !== previewToken) return;
+      if (data.kind === "select" && typeof data.selector === "string") {
+        setSelectedElement({ selector: data.selector, text: typeof data.text === "string" ? data.text : "" });
+      }
+    }
+    window.addEventListener("message", handlePreviewMessage);
+    return () => window.removeEventListener("message", handlePreviewMessage);
+  }, [previewToken]);
 
   useEffect(() => {
     if (status !== "ready") return;
@@ -159,7 +173,7 @@ export function ChatWindow({ thread, onUpdate }: Props) {
     anchor.href = url;
     anchor.download = "codepilot-project.zip";
     anchor.click();
-    URL.revokeObjectURL(url);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   async function runSelected() {
@@ -325,7 +339,7 @@ export function ChatWindow({ thread, onUpdate }: Props) {
                     </div>
                   </div>
                   <div className="min-h-0 flex-1 overflow-auto bg-muted/40 p-2">
-                    <iframe title="CodePilot proje önizlemesi" sandbox="allow-scripts" srcDoc={preview} className="mx-auto h-full min-h-[200px] bg-white shadow-sm transition-all" style={{ width: device === "desktop" ? "100%" : device === "tablet" ? "768px" : "390px", maxWidth: "100%" }} onLoad={() => setSelectedElement(null)} />
+                    <iframe ref={previewFrameRef} title="CodePilot proje önizlemesi" sandbox="allow-scripts" srcDoc={preview} className="mx-auto h-full min-h-[200px] bg-white shadow-sm transition-all" style={{ width: device === "desktop" ? "100%" : device === "tablet" ? "768px" : "390px", maxWidth: "100%" }} onLoad={() => setSelectedElement(null)} />
                   </div>
                   {selectedElement && <div className="border-t border-border/50 px-3 py-2 text-xs text-muted-foreground">Seçilen: <code>{selectedElement.selector}</code> · {selectedElement.text}</div>}
                 </div>}
