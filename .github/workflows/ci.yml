@@ -31,12 +31,12 @@ jobs:
       - name: Run automated tests with coverage
         run: bun run test:coverage
 
-      - name: Run TypeScript type check
-        run: bun run typecheck
-
       - name: Run ESLint
         run: |
           bun run lint -- --rule 'prettier/prettier: off'
 
       - name: Build production application
         run: bun run build
+
+      - name: Run TypeScript type check after route generation
+        run: bun run typecheck
