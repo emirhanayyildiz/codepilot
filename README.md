@@ -44,7 +44,7 @@ bun install
 bun run dev
 ```
 
-Configure external services in your own server environment. Never commit secrets or expose private API keys through client-side environment variables.
+Copy `.env.example` to `.env` and set the Supabase project URL and publishable key for local development. Configure server-side values in your deployment environment. Never commit secrets or expose private API keys through client-side environment variables.
 
 See [KURULUM.md](./KURULUM.md) for additional setup notes.
 
@@ -56,6 +56,7 @@ See [KURULUM.md](./KURULUM.md) for additional setup notes.
 | `bun run build` | Create a production build. |
 | `bun run preview` | Preview the production build. |
 | `bun run lint` | Run ESLint. |
+| `bun run typecheck` | Run strict TypeScript checks without emitting files. |
 | `bun run format` | Format files with Prettier. |
 | `bun run test` | Run the Bun test suite. |
 | `bun run test:coverage` | Run tests and print measured coverage in CI/local output. |
