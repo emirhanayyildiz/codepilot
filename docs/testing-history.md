@@ -15,11 +15,11 @@ The historic count is retained because it was part of the project's previous tes
 The repository's GitHub Actions workflow is configured to:
 
 1. Install dependencies with Bun.
-2. Run the Bun test suite.
+2. Run the Bun test suite with coverage enabled (`bun run test:coverage`).
 3. Run ESLint.
 4. Build the production application.
 
-The workflow definition describes what CI attempts to run; it does not itself prove that the latest run passed.
+Coverage is printed by the test runner during CI. Treat the latest workflow log as the source of truth; do not copy a percentage into marketing material without recording the commit and report.
 
 ## Reporting policy
 
