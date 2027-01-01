@@ -6,7 +6,7 @@
 
 CodePilot is an AI-assisted coding workspace designed to help users create, edit, and preview web projects. The application combines a chat-oriented coding interface with a project workspace for managing web files.
 
-**Live demo:** [codepilot-ai-psi-seven.vercel.app](https://codepilot-ai-psi-seven.vercel.app/)
+**Deployment:** [CodePilot production preview](https://codepilot-ai-psi-seven.vercel.app/) — access is currently restricted by Vercel deployment protection; this is not a public demo.
 
 ## Features
 
@@ -18,7 +18,7 @@ CodePilot is an AI-assisted coding workspace designed to help users create, edit
 
 ## Screenshots
 
-The current chat interface is available in the [CodePilot live demo](https://codepilot-ai-psi-seven.vercel.app/). A mobile screenshot is planned for this section; no image file has been committed yet.
+Screenshots are not included yet. Add verified desktop and mobile captures after public preview access is enabled; do not use mockups as product screenshots.
 
 ## Technology stack
 
