@@ -36,7 +36,7 @@ Show a clear retry or recovery message to users while keeping sensitive provider
 
 The current GitHub Actions workflow runs on pushes to the main/master branches and on pull requests. It installs dependencies with Bun, runs the automated test command, runs ESLint, and builds the production application.
 
-A coverage percentage is intentionally omitted: no verified coverage artifact was available for this documentation update.
+The latest verified main-branch coverage report is recorded in [coverage-report.md](coverage-report.md), including the exact commit and Actions run. Re-run coverage after code changes; the report is not a production reliability guarantee.
 
 ## Operational follow-up
 
