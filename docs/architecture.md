@@ -52,3 +52,8 @@ The following are recommended validation tasks, not completed production guarant
 ## Load-test reporting template
 
 Do not publish a concurrency figure until it has been measured. A useful report should record the test date, commit SHA, environment, workload, virtual-user count, duration, p50/p95/p99 latency, error rate, throughput, resource use, and observed bottlenecks.
+
+
+## Supabase schema typing
+
+The application currently uses Supabase authentication APIs in the checked-in integration code. The repository does not include a generated table schema, so the local `Database` type intentionally exposes no table definitions rather than inventing a database schema. If table queries are added, generate and commit the real types from the linked Supabase project before using them. The service-role key is server-only and must never use a `VITE_` prefix.
