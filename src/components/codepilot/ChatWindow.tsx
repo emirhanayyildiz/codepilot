@@ -1,17 +1,16 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, type UIMessage } from "ai";
 import JSZip from "jszip";
 import {
   ArrowDownToLine, Check, ChevronDown, Code2, Copy, Eye, FilePlus2,
-  Files, LoaderCircle, Monitor, Play, Plus, RefreshCw, Send, Square,
+  Files, LoaderCircle, Monitor, Play, Plus, Send, Square,
   Terminal, Undo2, WandSparkles, X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { Input } from "@/components/ui/input";
 import { LanguageSelector } from "@/components/codepilot/LanguageSelector";
 import { PublishDialog } from "@/components/codepilot/PublishDialog";
 import { Message, MessageContent, MessageResponse } from "@/components/ai-elements/message";
@@ -26,10 +25,7 @@ import { cn } from "@/lib/utils";
 type Props = { thread: Thread; onUpdate: (thread: Thread) => void };
 
 function messageText(message: UIMessage): string {
-  return message.parts
-    .filter((part): part is Extract<typeof part, { type: "text" }> => part.type === "text")
-    .map(part => part.text)
-    .join("");
+  return message.parts.map(part => part.type === "text" ? part.text : "").join("");
 }
 
 function fileLanguage(file: ProjectFile): string {
@@ -63,6 +59,7 @@ export function ChatWindow({ thread, onUpdate }: Props) {
   const [device, setDevice] = useState<"desktop" | "tablet" | "phone">("desktop");
   const endRef = useRef<HTMLDivElement>(null);
   const lastAppliedMessage = useRef<string | null>(null);
+  const lastPersistedState = useRef<string>("");
   const previewToken = useMemo(() => {
     try { return crypto.randomUUID(); } catch { return String(Date.now()); }
   }, []);
@@ -106,6 +103,9 @@ export function ChatWindow({ thread, onUpdate }: Props) {
     const title = thread.title === "Yeni sohbet" && titleText
       ? titleText.slice(0, 48) + (titleText.length > 48 ? "…" : "")
       : thread.title;
+    const stateKey = JSON.stringify({ messageIds: messages.map(message => message.id), project, language: thread.language, title });
+    if (lastPersistedState.current === stateKey) return;
+    lastPersistedState.current = stateKey;
     onUpdate({ ...thread, title, messages, project, updatedAt: Date.now() });
   }, [messages, project, status, thread, onUpdate]);
 
@@ -196,7 +196,7 @@ export function ChatWindow({ thread, onUpdate }: Props) {
     }
   }
 
-  async function submit(event: React.FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const text = prompt.trim();
     if (!text || busy) return;
